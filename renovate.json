@@ -28,16 +28,24 @@
       "extractVersion": "^kustomize/v(?<version>.+)$"
     },
     {
-      "description": "Require manual review for infrastructure updates",
-      "matchFileNames": ["argocd/olympus/infra/**"],
-      "automerge": false
+      "description": "Services: automerge patch and minor after 3 days",
+      "matchFileNames": ["argocd/olympus/services/**"],
+      "matchUpdateTypes": ["patch", "minor", "digest"],
+      "minimumReleaseAge": "3 days",
+      "automerge": true
     },
     {
-      "description": "Auto-merge service updates after checks pass",
-      "matchFileNames": ["argocd/olympus/services/**"],
-      "automerge": true,
-      "automergeType": "pr",
-      "platformAutomerge": true
+      "description": "Infra and argus: automerge patch only after 7 days",
+      "matchFileNames": ["argocd/olympus/infra/**", "argocd/argus/**"],
+      "matchUpdateTypes": ["patch", "digest"],
+      "minimumReleaseAge": "7 days",
+      "automerge": true
+    },
+    {
+      "description": "Major updates: always a PR for a person to review",
+      "matchUpdateTypes": ["major"],
+      "automerge": false,
+      "labels": ["major"]
     },
     {
       "description": "Disable updates for Minecraft - manually managed",
