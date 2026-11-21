@@ -46,3 +46,44 @@ jobs:
             echo "::endgroup::"
           done
           exit $rc
+
+  # Not a required check: it only shows the rendered change, it gates nothing.
+  manifest-diff:
+    name: manifest diff
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install kustomize
+        run: |
+          # renovate: datasource=github-releases depName=kubernetes-sigs/kustomize
+          version=5.8.3
+          curl -fsSL "https://github.com/kubernetes-sigs/kustomize/releases/download/kustomize%2Fv${version}/kustomize_v${version}_linux_amd64.tar.gz" \
+            | sudo tar -xz -C /usr/local/bin kustomize
+
+      - name: Render diff
+        run: |
+          .github/scripts/manifest-diff.sh "origin/${{ github.base_ref }}" full.md comment.md
+          head -c 1000000 full.md >>"$GITHUB_STEP_SUMMARY"
+
+      # PRs from forks get a read-only token, so they only get the job summary.
+      - name: Post or update PR comment
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          id=$(gh api --paginate "repos/$REPO/issues/$PR/comments" \
+            --jq '.[] | select(.body | startswith("<!-- manifest-diff -->")) | .id' | head -n1)
+          if [ -n "$id" ]; then
+            gh api --method PATCH "repos/$REPO/issues/comments/$id" -F body=@comment.md >/dev/null
+          else
+            gh pr comment "$PR" --repo "$REPO" --body-file comment.md
+          fi
