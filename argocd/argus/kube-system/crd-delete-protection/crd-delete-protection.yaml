@@ -1,0 +1,38 @@
+# The API server refuses to delete a CRD, from any client (Argo CD prune,
+# helm uninstall, kubectl). A deleted CRD deletes all its custom resources,
+# for example all CNPG Clusters or all cert-manager Certificates.
+#
+# To delete a CRD on purpose:
+#   kubectl label crd <name> cindergla.de/allow-delete=true
+#   kubectl delete crd <name>
+#
+# The same file is in argocd/olympus/infra/kube-system/ and
+# argocd/argus/kube-system/; change both.
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: crd-delete-protection
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: ["apiextensions.k8s.io"]
+        apiVersions: ["*"]
+        operations: ["DELETE"]
+        resources: ["customresourcedefinitions"]
+  validations:
+    - expression: >-
+        has(oldObject.metadata.labels) &&
+        'cindergla.de/allow-delete' in oldObject.metadata.labels &&
+        oldObject.metadata.labels['cindergla.de/allow-delete'] == 'true'
+      messageExpression: >-
+        'CRD ' + oldObject.metadata.name + ' is protected. To delete it, first
+        set the label cindergla.de/allow-delete=true on it.'
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: crd-delete-protection
+spec:
+  policyName: crd-delete-protection
+  validationActions: [Deny]
