@@ -31,10 +31,10 @@ spec:
         name: argus
         namespace: "{{ index .path.segments 2 }}"
       syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
         syncOptions:
           - CreateNamespace=true
           - ApplyOutOfSyncOnly=true
           - ServerSideApply=true
-  ignoreApplicationDifferences:
-    - jsonPointers:
-        - /spec/syncPolicy

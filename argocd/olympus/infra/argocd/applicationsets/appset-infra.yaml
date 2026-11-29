@@ -27,10 +27,10 @@ spec:
         server: https://kubernetes.default.svc
         namespace: '{{ path[3] }}'
       syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
         syncOptions:
           - CreateNamespace=true
           - ApplyOutOfSyncOnly=true
           - ServerSideApply=true
-  ignoreApplicationDifferences:
-    - jsonPointers:
-      - /spec/syncPolicy
