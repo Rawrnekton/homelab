@@ -42,6 +42,8 @@ helmCharts:
         enabled: true
         storageClassName: longhorn
         size: 2Gi
+        annotations:
+          argocd.argoproj.io/sync-options: Prune=false
       ingress:
         enabled: true
         ingressClassName: traefik

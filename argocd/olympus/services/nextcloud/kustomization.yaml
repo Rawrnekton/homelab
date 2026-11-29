@@ -141,6 +141,8 @@ helmCharts:
       enabled: true
       storageClass: longhorn
       size: 8Gi
+      annotations:
+        argocd.argoproj.io/sync-options: Prune=false
       nextcloudData:
         enabled: true
         existingClaim: nextcloud-data-iscsi
