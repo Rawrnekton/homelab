@@ -19,4 +19,4 @@ images:
   newName: jhaals/yopass
   newTag: 16.3.0
 - name: memcached
-  newTag: 1.6.45-alpine
+  newTag: 1.6.46-alpine
