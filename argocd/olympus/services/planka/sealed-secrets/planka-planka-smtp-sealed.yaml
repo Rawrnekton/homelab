@@ -2,7 +2,6 @@
 apiVersion: bitnami.com/v1alpha1
 kind: SealedSecret
 metadata:
-  creationTimestamp: null
   name: planka-smtp
   namespace: planka
 spec:
@@ -13,6 +12,5 @@ spec:
     SMTP_USER: AgBawBWfO5f/hAHdkqsBSqBzFaTtunNdQdWvfN9waHVxewwSSdpuA6KJwuhX+FaklSQs4yWkoGCYD7hbCoFhZvgYtG2CYd88+ApECpLilTb2l1xA1Zy2SjeqZ2frYebhSbfO6Cypg2eXnLH1hTDVKCKp2s34izMVuwboXyUJx1dh+tN1XI21j+dNxyV3yd+C+NncYSntCpFk8VLLF44BO9QBsParhSBiiizi+dU6c+oaBkqP+TK5wQST3KobNKdtY+Tgmx/TTJYlcHuXfZb+uA/Rnuba+1MAiQh1nBqD/40RjzQQpg3zX7JGaUFO3pYMctcovGRoS8BsajHmZIOxhdYw6S4rE0g2Ym5SXQMNH2mNR8JqyApmuCzI7BLHU3T0sHfFzZhyMiJ+l5z94GRbh0XHWbnni7v0TeTpeS5K3hBaCj24fzo1An0fhFqR6owLWKVZ/ipAmCEeSgU8sxZH62/DNE84JefMtOUjLpgqJwzsr/dO+0/RL5GyVukoUoXzBY+mim55qTzY8eijdvFuBdRCCTUrKD0LXvCv5HB7DsHvWE9m5VuMbOkcxTHBRVzU1PXUV3/BX9eUZyLKPISb0nbcMMesGPHmdkuaX7tDWb/4ZYQYeI4lHPmm8pTCPnFj43wnGBu6ts8IEMx5SVwPum6y7urMaVzTzul448n13aQH7lXAoGrXEsnNV561zgIbDoxs4bZu+STcGk7T69k3mZNP6ihnd6O2N9zh
   template:
     metadata:
-      creationTimestamp: null
       name: planka-smtp
       namespace: planka

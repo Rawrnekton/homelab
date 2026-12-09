@@ -2,7 +2,6 @@
 apiVersion: bitnami.com/v1alpha1
 kind: SealedSecret
 metadata:
-  creationTimestamp: null
   name: mealie-smtp
   namespace: mealie
 spec:
@@ -13,6 +12,5 @@ spec:
     SMTP_USER: AgBL1F7uYOnCDQM2rbY9mdUaeS1uc3n2hVplzV43PGjEzs/j1cLUJ8rqAiGUPuoV7CfVMxPgtNeo0io74diZeWo8GBBPiy7rvq7E5Nsbri/c3Rp8lshmmYPiq2h2KAdtWbZqHLJARmvfclzclJ613PrMqW+DE8vxtyhVtlB96Qf8bKPOgGzMn6XanxZHTQDRQP+vwscTBREICiOyAXlP5WFMjAgfmXQ9pOB+koNgw5UOM1txtPISCDvxu0VxkirXMYKVmqqvtTB2N+S3KVu4mzG3D2geLMyf0ccPjDpX+IRbHsRdL23kMauvS2Q0aQZdFMcT/xm+J9DNOMUO4WQmsHv0QcYXfNmAwxIvMnWGpKwOuMVfu7x971QT7UfOXa0nkdvzbUaIRbMBGela04qSbxJv+dWSTQCLuaAjp8xwGhSaCIv8kul32N9DE92xXJwxHGvXOWBbO+uJlXoZeD283htEcBrQn1FlKauSEhfNwwfHNY6vECUvqQVySnNXQIivGRJbaozcrh+zVKVLcxpT0UYEgp/YbTg82Jt0Bn8MJgzNCU6MN/vQRcvABNv7V2ER81nUlYTikL7eaUGcOlZNv2CJqEoaC+qLMuS2KLa8RC+lCSpOr3jyd8DDXlVpl3DxLgKudf5lA240eKPUj/5dy2Sl9t2AnF+bQVdWuUlq0vmOnoR46uwoH3sVVWvq+BwQMP0pNgUuWCSZeJ4NvYupfHzpSzxaQOvdM8Vb
   template:
     metadata:
-      creationTimestamp: null
       name: mealie-smtp
       namespace: mealie
