@@ -7,7 +7,7 @@ helmCharts:
     namespace: cert-manager
     releaseName: cert-manager
     repo: https://charts.jetstack.io
-    version: v1.21.3
+    version: v1.22.0
     valuesInline:
       # The chart has the CRDs in its templates, not in crds/. Thus
       # includeCRDs has no effect; this value installs them.
