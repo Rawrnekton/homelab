@@ -34,7 +34,7 @@ helmCharts:
             g, argocd Admin, role:admin
         params:
           server.insecure: "true"
-    version: 10.20.7
+    version: 10.20.9
     includeCRDs: true
 
 resources:
