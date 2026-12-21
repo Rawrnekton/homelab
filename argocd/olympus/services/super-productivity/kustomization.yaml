@@ -27,7 +27,7 @@ resources:
 images:
 - name: super-productivity
   newName: johannesjo/super-productivity
-  newTag: v20.3.2
+  newTag: v20.4.0
 - name: supersync
   newName: ghcr.io/super-productivity/supersync
   newTag: v20.2.0
