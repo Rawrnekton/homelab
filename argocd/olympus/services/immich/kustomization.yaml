@@ -22,7 +22,7 @@ helmCharts:
 - name: immich
   namespace: immich
   releaseName: immich
-  repo: https://immich-app.github.io/immich-charts
+  repo: oci://ghcr.io/immich-app/immich-charts
   valuesInline:
     controllers:
       main:
@@ -41,6 +41,7 @@ helmCharts:
         cache:
           enabled: true
           size: 10Gi
+          accessMode: ReadWriteMany
           type: persistentVolumeClaim
     server:
       controllers:
