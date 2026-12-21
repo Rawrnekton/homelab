@@ -14,7 +14,7 @@ spec:
     size: 5Gi
     storageClass: longhorn-r1
 
-  imageName: ghcr.io/tensorchord/cloudnative-vectorchord:16.15-1.1.1
+  imageName: ghcr.io/tensorchord/cloudnative-vectorchord:18.6-1.1.1
 
   postgresql:
     shared_preload_libraries:
@@ -24,6 +24,10 @@ spec:
   - name: barman-cloud.cloudnative-pg.io
     parameters:
       barmanObjectName: garage
+      # New archive per major version: pg_upgrade creates a new system ID and
+      # restarts at timeline 1. The PG16 archive stays under immich-db/ (no longer
+      # covered by the retention policy).
+      serverName: immich-db-pg18
 
   bootstrap:
     initdb:

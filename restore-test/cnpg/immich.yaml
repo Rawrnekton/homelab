@@ -30,7 +30,7 @@ spec:
   instances: 1
   # The same major version as in production. Recovery fails with a different
   # major version, and the default image of the operator can be newer.
-  imageName: ghcr.io/tensorchord/cloudnative-vectorchord:16.15-1.1.1
+  imageName: ghcr.io/tensorchord/cloudnative-vectorchord:18.6-1.1.1
   postgresql:
     shared_preload_libraries:
       - "vchord.so"
@@ -48,4 +48,4 @@ spec:
         name: barman-cloud.cloudnative-pg.io
         parameters:
           barmanObjectName: garage-ro
-          serverName: immich-db
+          serverName: immich-db-pg18
