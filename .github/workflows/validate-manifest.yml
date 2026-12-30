@@ -39,10 +39,22 @@ jobs:
             echo "No kustomization changes to validate."
             exit 0
           fi
+          # Chart downloads from GitHub releases fail now and then on GitHub's
+          # side (for example "618 jwt:expired"), so try each build 3 times.
+          build() {
+            local attempt
+            for attempt in 1 2 3; do
+              kustomize build --enable-helm "$1" >/dev/null && return 0
+              [ "$attempt" -lt 3 ] || break
+              echo "::warning::kustomize build failed in $1 (attempt $attempt of 3), retrying in 10s"
+              sleep 10
+            done
+            return 1
+          }
           rc=0
           for d in "${dirs[@]}"; do
             echo "::group::kustomize build --enable-helm $d"
-            kustomize build --enable-helm "$d" >/dev/null || { echo "::error::kustomize build failed in $d"; rc=1; }
+            build "$d" || { echo "::error::kustomize build failed in $d"; rc=1; }
             echo "::endgroup::"
           done
           exit $rc
