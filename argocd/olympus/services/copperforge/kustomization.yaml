@@ -17,6 +17,9 @@ resources:
 - deployment.yaml
 - ingress.yaml
 - service.yaml
+- cnpg-object-store.yaml
+- cnpg-scheduled-backup.yaml
+- cnpg-garage-credentials-sealed.yaml
 
 images:
 - name: copperforge
